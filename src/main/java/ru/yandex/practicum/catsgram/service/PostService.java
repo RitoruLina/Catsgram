@@ -4,12 +4,12 @@ import org.springframework.stereotype.Service;
 import ru.yandex.practicum.catsgram.exception.ConditionsNotMetException;
 import ru.yandex.practicum.catsgram.exception.NotFoundException;
 import ru.yandex.practicum.catsgram.model.Post;
+import ru.yandex.practicum.catsgram.model.SortOrder;
 
 import java.time.Instant;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 
 @Service
@@ -54,6 +54,21 @@ public class PostService {
 
     public Optional<Post> findPostById(Long id) {
         return Optional.ofNullable(posts.get(id));
+    }
+
+    public Collection<Post> findAll(int from, int size, SortOrder sort) {
+        Stream<Post> stream = posts.values().stream();
+
+        if (sort == SortOrder.DESCENDING) {
+            stream = stream.sorted(Comparator.comparing(Post::getPostDate).reversed());
+        } else {
+            stream = stream.sorted(Comparator.comparing(Post::getPostDate));
+        }
+
+        return stream
+                .skip(from)
+                .limit(size)
+                .collect(Collectors.toList());
     }
 
     private long getNextId() {
