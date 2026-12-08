@@ -18,12 +18,11 @@ public class UserService {
         private final Map<Long, User> users = new HashMap<>();
         private Long nextId = 1L;
 
-        @GetMapping
         public Collection<User> getUsers() {
             return users.values();
         }
 
-        public User addUser(@RequestBody User user) {
+        public User addUser(User user) {
             if (user.getEmail() == null || user.getEmail().isBlank()) {
                 throw new ConditionsNotMetException("Имейл должен быть указан");
             }
@@ -41,7 +40,7 @@ public class UserService {
             return user;
         }
 
-        public User updateUser(@RequestBody User user) {
+        public User updateUser(User user) {
             if (user.getId() == null) {
                 throw new ConditionsNotMetException("Id должен быть указан");
             }
